@@ -1,0 +1,29 @@
+{
+  "name": "@onyx/onyx-chat-ui",
+  "version": "0.1.0",
+  "description": "Reusable Onyx chat UI package with React and Web Component entrypoints",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "sync": "node ./scripts/sync-chat-ui.mjs",
+    "build": "node ./scripts/sync-chat-ui.mjs && tsup",
+    "typecheck": "node ./scripts/sync-chat-ui.mjs && tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "onyxSourceRevision": "e53fde80d598b5b75d3b88227c39925b0643f3d3"
+}
