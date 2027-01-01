@@ -733,11 +733,14 @@ function main() {
 }
 
 try {
+  const stylesOnly = process.argv[2] === "--styles-only";
+  const selected = stylesOnly ? STYLE_SOURCES.map((file) => toPosix(path.relative(SOURCE_ROOT, file))) : [];
   const archive = path.join(scratch, "web-source.tar");
   fs.mkdirSync(SOURCE_ROOT);
-  execFileSync("git", ["-C", REPO_ROOT, "archive", "--format=tar", "--output", archive, onyxSourceRevision + ":web/src"]);
+  execFileSync("git", ["-C", REPO_ROOT, "archive", "--format=tar", "--output", archive, onyxSourceRevision + ":web/src", ...selected]);
   execFileSync("tar", ["-xf", archive, "-C", SOURCE_ROOT]);
-  main();
+  if (stylesOnly) bundleChatCss();
+  else main();
 } catch (error) {
   console.error("[sync-chat-ui] failed", error);
   process.exitCode = 1;
