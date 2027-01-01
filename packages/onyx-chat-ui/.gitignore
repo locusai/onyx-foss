@@ -1,0 +1,6 @@
+/node_modules/
+/dist/
+/*.tgz
+/src/synced/
+/src/shims/
+/src/styles/onyxChatCss.ts
